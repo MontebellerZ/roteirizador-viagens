@@ -7,7 +7,6 @@ import { Actions, ItemIcon, Modal, NumberField, Options } from './controls'
 import { Compare, Itinerary, Summary } from './Panels'
 import ItemEditor from './ItemEditor'
 import { RentalEditor } from './Rentals'
-import { example } from './example'
 import logo from './assets/roteia.svg?inline'
 import {
   chronological, currencies, dateAt, dayNumber, id, newItem, newScenario, newTrip, period,
@@ -22,7 +21,10 @@ type Panel = 'trips' | 'newTrip' | 'editTrip' | 'newScenario' | 'editScenario' |
 function load() {
   try {
     const saved = localStorage.getItem(storageKey)
-    return { data: saved === null ? example() : plannerSchema.parse(JSON.parse(saved)), error: '' }
+    const data: Planner = saved === null
+      ? { version: 2, current: '', trips: [] }
+      : plannerSchema.parse(JSON.parse(saved))
+    return { data, error: '' }
   } catch {
     return { data: null, error: 'Não foi possível ler os dados locais. Verifique o acesso ao armazenamento ou importe um backup válido. Nada foi substituído.' }
   }

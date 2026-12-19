@@ -1,4 +1,4 @@
-import { newItem, newRental, newScenario, newTrip, type Item, type Mode, type Planner } from './planner.ts'
+import { newItem, newRental, newScenario, newTrip, type Item, type Mode, type Planner } from '../src/planner.ts'
 
 function exampleScenario(mode: Mode) {
   const s = newScenario(mode)

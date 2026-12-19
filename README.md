@@ -6,7 +6,7 @@ Planejador em português, feito com React, TypeScript e Vite. Não requer conta,
 
 Abra `dist/index.html` no navegador após a compilação. É um HTML portátil, com o código, as fontes e as ilustrações incorporados. Outra opção é executar `yarn dev` e abrir o endereço mostrado pelo Vite.
 
-- A primeira visita mostra uma viagem editável à Serra Gaúcha. Preços, distâncias e tempos são **ilustrativos**, não cotações.
+- No primeiro acesso, a lista de viagens começa vazia. Use **Nova viagem** para começar ou **Importar** para abrir um backup JSON.
 - Use a lua no topo para ativar o **modo escuro** e o sol para voltar ao **modo claro**. A preferência fica salva neste navegador, separada das viagens e dos backups JSON.
 - Em **Nova viagem**, informe nome, região, período, viajantes, moeda e orçamento. O lápis edita a viagem. Alterar a moeda não faz conversão cambial.
 - Adicione itens no roteiro. Clique numa linha para editar ou excluir. Os horários usam um mesmo fuso de referência; ajuste os horários se cruzar fusos.

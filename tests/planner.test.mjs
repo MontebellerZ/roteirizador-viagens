@@ -4,7 +4,7 @@ import {
   clearFreeRideCosts, convertStayPrices, cost, itemSchema, newItem, newRental, newRentalLeg, newScenario, newStay, nightPlan, plannerSchema,
   removeRental, rentalSummary, suggestedDays, summarize, timelineEvents,
 } from '../src/planner.ts'
-import { example } from '../src/example.ts'
+import { example } from './example.ts'
 
 test('carro é compartilhado e passagem é por pessoa', () => {
   const car = { ...newItem(1), km: 240, efficiency: 12, fuel: 6.2, toll: 14, parking: 2 }
