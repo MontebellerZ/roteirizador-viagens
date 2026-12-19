@@ -60,6 +60,12 @@ As alterações são gravadas no `localStorage` do navegador. Ele é específico
 
 O aplicativo lê os dados locais e backups da versão 1 e exporta a versão 2. Cada cobrança antiga de diárias vira um aluguel. Confira a retirada e a devolução estimadas pelos trechos. Havendo só uma cobrança no cenário, todos os trechos de carro alugado são associados a ela. Com várias cobranças, os trechos sem diárias ficam disponíveis para vínculo manual.
 
+## Publicação no GitHub Pages
+
+O workflow [`deploy.yml`](.github/workflows/deploy.yml) roda a cada push na `main` (ou manualmente em **Actions → Deploy to GitHub Pages → Run workflow**): instala as dependências, executa `yarn lint`, `yarn test` e `yarn build`, e publica o `dist/index.html`. A página fica em `https://montebellerz.github.io/roteirizador-viagens/`.
+
+Na primeira vez, abra **Settings → Pages** no repositório e escolha **Source: GitHub Actions**. Como o build gera um único HTML autossuficiente (`vite-plugin-singlefile`) e usa `base: './'`, ele funciona no subcaminho `/roteirizador-viagens/` sem outras configurações. Os dados ficam no `localStorage` do domínio `montebellerz.github.io`, com chaves próprias (`roteia.*`).
+
 ## Desenvolvimento
 
 Com Node.js 22.13+ e Yarn Classic, execute `yarn install --frozen-lockfile`. Use `yarn dev` para desenvolvimento, `yarn test` para os cálculos e o formato de backup, `yarn lint` para análise estática e `yarn build` para verificar tipos e gerar o HTML portátil.
